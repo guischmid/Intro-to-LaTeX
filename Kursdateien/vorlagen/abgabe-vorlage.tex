@@ -1,0 +1,168 @@
+% =====================================================================
+%  Intro to LaTeX: Vorlage für eine Übungsblatt-Abgabe
+%  Kompilieren mit pdfLaTeX (läuft so auch auf Overleaf)
+%  Alles mit "HIER ANPASSEN" an euch anpassen, den Rest einfach übernehmen.
+% =====================================================================
+\documentclass[a4paper,11pt]{article}
+
+% ---------------------------------------------------------------------
+%  Pakete
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}                     % schöneres Schriftbild
+\usepackage[a4paper, margin=2.3cm, headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[locale=DE]{siunitx}
+\usepackage[table]{xcolor}                 % [table]: farbige Tabellenzellen
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}               % farbige Boxen
+\usepackage{pgfplots}                      % Plots direkt in LaTeX
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Eure Angaben (HIER ANPASSEN)
+% ---------------------------------------------------------------------
+\newcommand{\vorlesung}{Experimentalphysik I}
+\newcommand{\blatt}{3}
+\newcommand{\abgabe}{05.12.2026}
+\newcommand{\tutor}{Erika Musterfrau}
+\newcommand{\gruppe}{Gruppe 3}
+% Bei Gruppenabgaben einfach weitere Zeilen ergänzen:
+\newcommand{\personen}{%
+  Max Mustermann & 1234567 \\
+  Lisa Beispiel  & 7654321 \\
+}
+
+% ---------------------------------------------------------------------
+%  Farben (HIER ANPASSEN, falls ihr eine andere Farbe wollt)
+% ---------------------------------------------------------------------
+\definecolor{akzent}{HTML}{1F4E79}
+\colorlet{akzenthell}{akzent!8}
+
+% ---------------------------------------------------------------------
+%  Eigene Makros
+% ---------------------------------------------------------------------
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\abl}[2]{\frac{\diff #1}{\diff #2}}
+
+% Aufgabe mit Punktzahl:  \begin{aufgabe}{Freier Fall}{6} ... \end{aufgabe}
+\newcounter{aufgabe}
+\newtcolorbox{aufgabe}[2]{%
+  enhanced, breakable,
+  colback=white, colframe=akzent, boxrule=0.8pt, arc=2mm,
+  fonttitle=\bfseries\large, coltitle=white,
+  title={\stepcounter{aufgabe}Aufgabe \theaufgabe: #1},
+  after title={\hfill #2~Punkte},
+  before skip=1.2em, after skip=1.2em,
+}
+
+% Teilaufgabe:  \teil{a}
+\newcommand{\teil}[1]{\par\medskip\noindent{\color{akzent}\bfseries #1)}\quad}
+
+% Eingerahmtes Endergebnis:  \ergebnis{t_\text{F} \approx \qty{2.02}{\second}}
+\newtcbox{\ergebnisbox}{on line, colback=akzenthell, colframe=akzent,
+  boxrule=0.6pt, arc=1mm, boxsep=2pt, left=4pt, right=4pt}
+\newcommand{\ergebnis}[1]{\begin{center}\ergebnisbox{$\displaystyle #1$}\end{center}}
+
+% ---------------------------------------------------------------------
+%  Kopf- und Fußzeile
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\color{akzent}\bfseries \vorlesung}
+\rhead{\color{akzent}Blatt \blatt}
+\cfoot{\thepage}
+\renewcommand{\headrule}{{\color{akzent}\hrule height 0.8pt}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Titelblock
+% ---------------------------------------------------------------------
+\begin{tcolorbox}[enhanced, colback=akzent, colframe=akzent, coltext=white,
+                  arc=2mm, boxsep=6pt, left=8pt, right=8pt]
+  {\small \MakeUppercase{\vorlesung}}\\[0.2em]
+  {\Huge\bfseries Übungsblatt \blatt}
+  \hfill {\small Abgabe: \abgabe}
+\end{tcolorbox}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \textbf{\color{akzent}Abgabe von}\\[0.3em]
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    \personen
+  \end{tabular}
+\end{minipage}%
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{\color{akzent}Übungsgruppe}\\[0.3em]
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    Gruppe: & \gruppe \\
+    Tutor*in: & \tutor \\
+  \end{tabular}
+\end{minipage}
+
+\bigskip
+% Punktetabelle für die Korrektur
+\begin{center}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{|>{\columncolor{akzenthell}}l|*{4}{c|}}
+    \hline
+    \textbf{Aufgabe}  & 1 & 2 & 3 & $\Sigma$ \\ \hline
+    \textbf{Punkte}   & \quad\;/6\; & \quad\;/4\; & \quad\;/5\; & \quad\;/15\; \\ \hline
+  \end{tabular}
+\end{center}
+
+% =====================================================================
+\begin{aufgabe}{Freier Fall}{6}
+  Ein Stein fällt aus der Höhe $h = \qty{20}{\metre}$ aus der Ruhe zu Boden.
+  Der Luftwiderstand wird vernachlässigt.
+
+  \teil{a} Die Bewegungsgleichung lautet
+  \begin{equation}
+    \abl{v}{t} = -g
+    \label{eq:bewegung}
+  \end{equation}
+  mit $g = \qty{9.81}{\metre\per\second\squared}$.
+
+  \teil{b} Zweimaliges Integrieren von Gleichung~\eqref{eq:bewegung} liefert
+  $z(t) = h - \frac{1}{2} g t^2$. Aus $z(t_\text{F}) = 0$ folgt
+  \begin{align*}
+    t_\text{F} = \sqrt{\frac{2h}{g}}
+      = \sqrt{\frac{2 \cdot \qty{20}{\metre}}{\qty{9.81}{\metre\per\second\squared}}}.
+  \end{align*}
+  \ergebnis{t_\text{F} \approx \qty{2.02}{\second}}
+
+  \teil{c} Die Aufprallgeschwindigkeit ist
+  \ergebnis{v_\text{F} = g\,t_\text{F} = \sqrt{2gh} \approx \qty{19.8}{\metre\per\second}}
+\end{aufgabe}
+
+% =====================================================================
+\begin{aufgabe}{Höhe über der Zeit}{4}
+  \teil{a} Der Verlauf $z(t)$ aus Aufgabe~1 als Plot:
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=0.75\textwidth, height=5.5cm,
+          xlabel={$t$ in \si{\second}}, ylabel={$z$ in \si{\metre}},
+          xmin=0, xmax=2.2, ymin=0, ymax=22,
+          grid=major, grid style={akzent!15},
+          axis lines=left,
+        ]
+        \addplot[akzent, very thick, domain=0:2.02, samples=50] {20 - 0.5*9.81*x^2};
+        \addplot[only marks, mark=*, akzent] coordinates {(2.02,0)};
+        \node[anchor=south west] at (axis cs:1.6,1) {$t_\text{F}$};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+\end{aufgabe}
+
+% =====================================================================
+\begin{aufgabe}{Hier geht's weiter}{5}
+  \teil{a} % Eure Lösung ...
+\end{aufgabe}
+
+\end{document}
