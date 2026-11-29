@@ -3,23 +3,36 @@
 % =====================================================================
 
 \begin{frame}{Wofür KI bei \LaTeX{} hilfreich ist}
-  \begin{tcbraster}[raster columns=4, raster equal height, raster column skip=8pt]
-    \begin{karte}{Fehler}{verstehen}
-      Log-Ausschnitt einfügen und erklären lassen, was \LaTeX{} meint.
-    \end{karte}
-    \begin{karte}{Bilder}{zu Formeln}
-      Foto einer Rechnung oder Formel in \LaTeX-Code umwandeln.
-    \end{karte}
-    \begin{karte}{Gerüste}{erzeugen}
-      Tabellen, Präambeln, Plot-Grundgerüste, einfache TikZ-Grafiken.
-    \end{karte}
-    \begin{karte}{Befehle}{nachschlagen}
-      \glqq Wie setze ich \dots?\grqq{} statt lange Doku zu durchsuchen.
-    \end{karte}
-  \end{tcbraster}
-  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt, raster row skip=6pt]
+        \begin{karte}{Fehler}{verstehen}
+          Log einfügen, erklären lassen.
+        \end{karte}
+        \begin{karte}{Bilder}{zu Formeln}
+          Foto einer Rechnung zu Code.
+        \end{karte}
+        \begin{karte}{Gerüste}{erzeugen}
+          Tabellen, Präambeln, TikZ.
+        \end{karte}
+        \begin{karte}{Befehle}{nachschlagen}
+          \glqq Wie setze ich \dots?\grqq
+        \end{karte}
+      \end{tcbraster}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{kasten}{Grenzen}
+        \begin{itemize}
+          \item Erfindet Pakete
+          \item Abgaberegeln beachten
+          \item Keine privaten Daten
+        \end{itemize}
+      \end{kasten}
+      \small In Overleaf: \textbf{Error Assist}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
   \begin{merke}
-    KI ersetzt nicht das Verständnis der Grundlagen: Wer weiß, was \texttt{align} oder \texttt{\textbackslash label} tun, erkennt auch, wann die Antwort falsch ist.
+    Nur wer die Grundlagen kennt, erkennt falsche Antworten.
   \end{merke}
 \end{frame}
-

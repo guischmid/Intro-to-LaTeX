@@ -2,7 +2,6 @@
 %  Pakete
 % ---------------------------------------------------------------------
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage[ngerman]{babel}
 \IfFileExists{FiraSans.sty}{%
   \usepackage[sfdefault,lining]{FiraSans}
@@ -134,19 +133,12 @@
 \newcommand{\pill}[2][akzent]{%
   \tikz[baseline=(p.base)]\node[fill=#1, text=white, rounded corners=6pt,
     inner xsep=6pt, inner ysep=2.5pt, font=\scriptsize\bfseries] (p) {#2};}
-\newcommand{\zeittag}[1]{%
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=north east, fill=dunkel, text=white, rounded corners=6pt,
-      inner xsep=7pt, inner ysep=3pt, font=\scriptsize\bfseries]
-      at ([xshift=-1.3cm,yshift=-1.05cm]current page.north east) {#1};
-  \end{tikzpicture}}
 
 % Zeile im Ablauf-Zeitstrahl
-\newcommand{\zeile}[5]{%
-  \node[anchor=east, font=\small\bfseries, text=grau] at (1.9,#1) {#2};
-  \fill[#5] (2.3,#1) circle (4.5pt);
-  \node[anchor=west, font=\bfseries, text=#5!70!dunkel] at (2.8,#1) {#3};
-  \node[anchor=west, font=\small, text=grau] at (7.6,#1) {#4};}
+\newcommand{\zeile}[4]{%
+  \fill[#4] (2.3,#1) circle (4.5pt);
+  \node[anchor=west, font=\bfseries, text=#4!70!dunkel] at (2.8,#1) {#2};
+  \node[anchor=west, font=\small, text=grau] at (7.6,#1) {#3};}
 
 % ---------------------------------------------------------------------
 %  Code-Darstellung
@@ -194,5 +186,6 @@
 \title{Intro to \LaTeX}
 \subtitle{Workshop für LaTeX-Einsteiger*innen}
 \author{Guilherme Schmid}
-\date{\today}
+\institute{jDPG Regionalgruppe Tübingen}
+\date{29.\,November 2026}
   

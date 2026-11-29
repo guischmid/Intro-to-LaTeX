@@ -3,7 +3,7 @@
 % =====================================================================
 
 \begin{frame}[fragile]{Inline und abgesetzt}
-\begin{codeerg}
+\begin{codeerg}[]
 Die Kraft ist $F = m a$.
 
 \[ E = \frac{1}{2} m v^2 \]
@@ -42,7 +42,7 @@ Siehe Gleichung~\eqref{eq:gauss}.
 \begin{frame}[fragile]{Mehrzeilige Gleichungen mit \texttt{align}}
   \begin{columns}[c]
     \begin{column}{0.55\textwidth}
-\begin{code}
+\begin{code}[]
 \begin{align}
   E &= E_\text{kin} + E_\text{pot} \\
     &= \frac{1}{2} m v^2 + m g h
@@ -68,7 +68,7 @@ Siehe Gleichung~\eqref{eq:gauss}.
 
 \begin{frame}[fragile]{Zahlen und Einheiten mit \texttt{siunitx}}
   \small Präambel: \texttt{\textbackslash usepackage[locale=DE]\{siunitx\}}. Korrekte Abstände, aufrechte Einheiten, Dezimalkomma und Unsicherheiten.\par\vspace{0.4em}
-\begin{codeerg}
+\begin{codeerg}[]
 $g = \qty{9.81}{\metre\per\second\squared}$
 
 $\lambda = \qty{632.8}{\nano\metre}$

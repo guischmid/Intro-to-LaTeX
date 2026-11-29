@@ -69,8 +69,8 @@
 \end{frame}
 
 \begin{frame}[fragile]{Pakete und Makros, die Tipparbeit sparen}
-\begin{codeerg}
-% braket: Dirac-Notation
+\begin{codeerg}[]
+% Präambel: \usepackage{braket}
 $\braket{\psi | \hat{H} | \psi}$,
 $\ket{\uparrow}$, $\bra{\phi}$
 
@@ -80,7 +80,7 @@ $\int f(x) \dd{x}$
 \end{codeerg}
   \vspace{0.5em}
   \begin{itemize}
-    \item \texttt{physics}: Kurzbefehle für Ableitungen und Beträge (kollidiert mit \texttt{\textbackslash qty} aus \texttt{siunitx})
-    \item \texttt{mhchem}: Reaktionsgleichungen \quad \texttt{biblatex}: Literaturverzeichnis aus einer \texttt{.bib}-Datei
+    \item \texttt{physics}: Ableitungen, Beträge (kollidiert mit \texttt{\textbackslash qty})
+    \item \texttt{mhchem}: Reaktionsgleichungen, \texttt{biblatex}: Literaturverzeichnis
   \end{itemize}
 \end{frame}

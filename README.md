@@ -6,10 +6,10 @@ Materialien zum Workshop **Intro to LaTeX** der jDPG Regionalgruppe Tübingen f�
 
 | Material | Beschreibung | Datei |
 |---|---|---|
-| Folien | Die Präsentation aus dem Workshop | `Kursdateien/pdf/latex-workshop.pdf` |
-| Handout | Die wichtigsten Befehle kompakt zum Nachschlagen | `Kursdateien/pdf/handout.pdf` |
-| Übungsblatt-Vorlage | Vorlage für eure Abgaben aus dem Praxisteil | `Kursdateien/vorlagen/uebungsblatt.tex` *(folgt)* |
-| Formel-Challenge | Die Formeln aus dem Praxisteil mit Lösungen | `Kursdateien/aufgaben/formel-challenge.tex` *(folgt)* |
+| Folien | Die Präsentation aus dem Workshop | [PDF](Kursdateien/pdf/latex-workshop.pdf) |
+| Handout | Die wichtigsten Befehle kompakt zum Nachschlagen | [PDF](Kursdateien/pdf/handout.pdf) |
+| Übungsblatt-Vorlage | Musterlösung zu Aufgabe 1, direkt nutzbar als Vorlage für eure Abgaben | [`uebungsblatt.tex`](Kursdateien/vorlagen/uebungsblatt.tex), [PDF](Kursdateien/vorlagen/pdf/uebungsblatt.pdf) |
+| Formel-Challenge | Die Formeln aus dem Praxisteil mit Lösungen | [`formel-challenge.tex`](Kursdateien/aufgaben/formel-challenge.tex), [PDF](Kursdateien/aufgaben/pdf/formel-challenge.pdf) |
 
 Die `.tex`-Dateien könnt ihr direkt in [Overleaf](https://www.overleaf.com) hochladen: *New Project > Upload Project*.
 
